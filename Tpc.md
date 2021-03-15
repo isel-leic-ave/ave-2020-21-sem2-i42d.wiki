@@ -1,2 +1,29 @@
 ## <a name="tpc-01">TPC 01</a> ##
 
+Create a private repo in Github for your AVE homework with a distinct folder per workout. 
+Add your teacher username as collaborator of your github repo (fmcarvalho or lfalcao-isel).
+
+1. Install last release of .NET SDK from https://dotnet.microsoft.com/download
+
+2. Implement a managed version of `aula02-unmanaged-static-link` with dotnet:
+   * `PointLib` folder - contains the equivalent to `Point.kt` in csharp `Point.cs`:
+     * run `dotnet new classlib`
+     * replace class `Class1.cs` by aforementioned `Point.cs`
+     * run `dotnet build`
+     * run `dotnet publish`
+   * `PointApp` folder - Contains the equivalent to `App.java` in csharp `Program.cs`:
+     * run `dotnet new console`
+     * run `dotnet run` and check the output
+     * modify `Program.cs` to implement the same behavior of `App.java`
+     * **NOTICE** you need a reference to `point.dll`: 
+       1. copy and paste `point.dll` from publish folder of `PointLib`
+       2. Add a reference to `point.dll` in `.csproj` file such as: 
+```xml
+  <ItemGroup>
+    <Reference Include="point">
+      <HintPath>point.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+```
+
+3. Check the need of `point.dll` in compile and run time of `App`.
