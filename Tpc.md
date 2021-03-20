@@ -27,3 +27,22 @@ Add your teacher username as collaborator of your github repo (fmcarvalho or lfa
 ```
 
 3. Check the need of `point.dll` in compile and run time of `App`.
+
+## <a name="tpc-02">TPC 02</a> ##
+
+Create a dotnet console application that prints the names of all types and their methods names contained in `RestSharp.dll` of `aula03-reflection`, such as:
+
+```
+IAuthenticator
+     Authenticate
+HttpBasicAuthenticator
+     Authenticate
+     GetType
+     ToString
+     Equals
+     GetHashCode
+NtlmAuthenticator
+     Authenticate
+     GetType
+     ...
+```
