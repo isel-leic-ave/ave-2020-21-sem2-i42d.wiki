@@ -46,3 +46,7 @@ NtlmAuthenticator
      GetType
      ...
 ```
+
+## <a name="tpc-03">TPC 03</a> ##
+
+Modify the `Logger.Log` from lesson 4 to present only information of members annotated with `ToLog` _custom attribute_.
