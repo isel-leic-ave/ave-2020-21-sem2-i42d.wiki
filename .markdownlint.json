@@ -3,6 +3,8 @@
     "line_length": false,
     "MD036": false,
     "MD041": false,
-    "ul-style": false,
-    "hr-style": false
+    "ul-style": { "style": "asterisk"},
+    "hr-style": false,
+    "header-style": { "style": "atx" }
+
 }

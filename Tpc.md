@@ -17,7 +17,8 @@ Add your teacher username as collaborator of your github repo (fmcarvalho or lfa
      * modify `Program.cs` to implement the same behavior of `App.java`
      * **NOTICE** you need a reference to `point.dll`: 
        1. copy and paste `point.dll` from publish folder of `PointLib`
-       2. Add a reference to `point.dll` in `.csproj` file such as: 
+       2. Add a reference to `point.dll` in `.csproj` file such as:
+
 ```xml
   <ItemGroup>
     <Reference Include="point">
@@ -26,13 +27,13 @@ Add your teacher username as collaborator of your github repo (fmcarvalho or lfa
   </ItemGroup>
 ```
 
-3. Check the need of `point.dll` in compile and run time of `App`.
+1. Check the need of `point.dll` in compile and run time of `App`.
 
 ## <a name="tpc-02">TPC 02</a> ##
 
 Create a dotnet console application that prints the names of all types and their methods names contained in `RestSharp.dll` of `aula03-reflection`, such as:
 
-```
+```csharp
 IAuthenticator
      Authenticate
 HttpBasicAuthenticator
@@ -47,6 +48,10 @@ NtlmAuthenticator
      ...
 ```
 
-## <a name="tpc-03">TPC 03</a> ##
+## TPC 03
 
 Modify the `Logger.Log` from lesson 4 to present only information of members annotated with `ToLog` _custom attribute_.
+
+## TPC 04
+
+Modify the `Logger.Log` from lesson 6 to present the `label` annotated in `ToLog` _custom attribute_ (if exists).
