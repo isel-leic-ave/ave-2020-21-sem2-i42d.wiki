@@ -6,6 +6,7 @@
 - [17-03-2021: Lesson 03 -  Programming with Metadata (Cap 4.2 Essential .Net)](#17-03-2021-lesson-03----programming-with-metadata-cap-42-essential-net)
 - [22-03-2021: Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net). _Custom Attributes_ (Cap 4.4 Essential .Net)](#22-03-2021-lesson-04----programming-with-metadata-cap-42-essential-net-custom-attributes-cap-44-essential-net)
 - [24-03-2021: Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#24-03-2021-lesson-05----custom-attributes-cap-44-essential-net)
+- [07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)</a>](#07-04-2021-lesson-06----types-at-runtime-cap-41-essential-neta)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -194,3 +195,32 @@ public class ToLogAttribute : Attribute {
 
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
 
+***
+
+## 07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)</a>
+
+_(17:00/18h30 - Zoom)_
+
+
+* `Logger` supporting _Arrays_
+* _Arrays_ are compatible with `IEnumerable`
+* Compatibility check alternatives:
+  1. `typeof(IEnumerable).IsAssignableFrom(o.GetType())`
+  2. `o is IEnumerable ? Inspect((IEnumerable) o) : ...`
+  3. `IEnumerable seq = o as IEnumerable; ... seq != null ? Inspect(seq) : ...`
+* Details about IL operators `isinst` and `castclass`
+* Reflection API `IsSubclassOf` and `IsAssignableFrom`
+* Overhead of `ShouldLog` with 4 verifications and an `isinst` conversion:
+  
+```csharp
+if(!Attribute.IsDefined(m,typeof(ToLogAttribute))) return false;
+if(m.MemberType == MemberTypes.Field) return true;
+return m.MemberType == MemberTypes.Method  && (m as MethodInfo).GetParameters().Length == 0;
+```
+
+* Refactor `Logger` to minimize the use of Reflection checks:
+  * Keep `Dictionary<Type, List<MemberInfo>>();`
+
+***
+
+* SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week3-types-at-runtime.pdf)
