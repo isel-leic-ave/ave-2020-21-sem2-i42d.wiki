@@ -6,7 +6,8 @@
 - [17-03-2021: Lesson 03 -  Programming with Metadata (Cap 4.2 Essential .Net)](#17-03-2021-lesson-03----programming-with-metadata-cap-42-essential-net)
 - [22-03-2021: Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net). _Custom Attributes_ (Cap 4.4 Essential .Net)](#22-03-2021-lesson-04----programming-with-metadata-cap-42-essential-net-custom-attributes-cap-44-essential-net)
 - [24-03-2021: Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#24-03-2021-lesson-05----custom-attributes-cap-44-essential-net)
-- [07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)</a>](#07-04-2021-lesson-06----types-at-runtime-cap-41-essential-neta)
+- [07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)](#07-04-2021-lesson-06----types-at-runtime-cap-41-essential-net)
+- [12-04-2021: Lesson 07 - Laboratory](#12-04-2021-lesson-07---laboratory)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -197,7 +198,7 @@ public class ToLogAttribute : Attribute {
 
 ***
 
-## 07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)</a>
+## 07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)
 
 _(17:00/18h30 - Zoom)_
 
@@ -224,3 +225,12 @@ return m.MemberType == MemberTypes.Method  && (m as MethodInfo).GetParame
 ***
 
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week3-types-at-runtime.pdf)
+
+***
+
+## 12-04-2021: Lesson 07 - Laboratory
+
+Laboratory support class for [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+
+***
+
