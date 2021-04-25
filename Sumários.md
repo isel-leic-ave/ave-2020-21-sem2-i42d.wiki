@@ -10,6 +10,7 @@
 - [12-04-2021: Lesson 07 - Laboratory](#12-04-2021-lesson-07---laboratory)
 - [14-04-2021: Lesson 08 - Laboratory](#14-04-2021-lesson-08---laboratory)
 - [19-04-2021: Lesson 09 - Laboratory](#19-04-2021-lesson-09---laboratory)
+- [21-04-2021: Lesson 10 - Laboratory and exercises](#21-04-2021-lesson-10---laboratory-and-exercises)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -248,3 +249,9 @@ Laboratory class to review the [1st Workout - FireMapper](https://github.com/ise
 
 ***
 
+## 21-04-2021: Lesson 10 - Laboratory and exercises
+
+* Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)eMapper/)
+* [Reflection and Type System Exercises](https://github.com/isel-leic-ave/ave-2020-21-sem2-i42d/wiki/Exercicios#exerc%C3%ADcio-1---reflection)
+
+***
