@@ -9,6 +9,7 @@
 - [07-04-2021: Lesson 06 -  Types at Runtime (Cap 4.1 Essential .Net)](#07-04-2021-lesson-06----types-at-runtime-cap-41-essential-net)
 - [12-04-2021: Lesson 07 - Laboratory](#12-04-2021-lesson-07---laboratory)
 - [14-04-2021: Lesson 08 - Laboratory](#14-04-2021-lesson-08---laboratory)
+- [19-04-2021: Lesson 09 - Laboratory](#19-04-2021-lesson-09---laboratory)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -240,3 +241,10 @@ Laboratory support class for [1st Workout - FireMapper](https://github.com/isel-
 Laboratory support class for [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)eMapper/)
 
 ***
+
+## 19-04-2021: Lesson 09 - Laboratory
+
+Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)eMapper/)
+
+***
+
