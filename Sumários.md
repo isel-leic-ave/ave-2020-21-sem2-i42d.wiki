@@ -11,6 +11,7 @@
 - [14-04-2021: Lesson 08 - Laboratory](#14-04-2021-lesson-08---laboratory)
 - [19-04-2021: Lesson 09 - Laboratory](#19-04-2021-lesson-09---laboratory)
 - [21-04-2021: Lesson 10 - Laboratory and exercises](#21-04-2021-lesson-10---laboratory-and-exercises)
+- [26-04-2021: Lesson 11 - Logger refactor. Intermediate Language](#26-04-2021-lesson-11---logger-refactor-intermediate-language)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -253,5 +254,39 @@ Laboratory class to review the [1st Workout - FireMapper](https://github.com/ise
 
 * Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)eMapper/)
 * [Reflection and Type System Exercises](https://github.com/isel-leic-ave/ave-2020-21-sem2-i42d/wiki/Exercicios#exerc%C3%ADcio-1---reflection)
+
+***
+
+## 26-04-2021: Lesson 11 - Logger refactor. Intermediate Language
+
+* Refactor _Logger_ to avoid `if`/`else` validation on `LogMembers()` execution.
+  * Drop ~~`Dictionary<Type, IEnumerable<MemberInfo>>()`~~
+  * Use `Dictionary<Type, IEnumerable<IGetter>>()`
+  * `interface IGetter { string GetName(); object GetValue(object target);}`
+  * Distinct implementations: `GetterField`, `GetterMethod`, ...
+  * **Must use the same approach on FireMapper Workout with an interface specifying the way of dealing with properties**
+
+* SLIDES: [isel-AVE-2021-week3-types-at-runtime](slides/isel-AVE-2021-week3-types-at-runtime.pdf)
+
+***
+
+* Intermediate Language
+  * Stack based execution model
+  * Execution State
+    * Activation record: Numbered collections for arguments and local variables
+    * Evaluation Stack (managed stack)
+  * Instructions that push into the evaluation stack `ld`:
+    * `ldloc` – local variable
+    * `ldarg` – function argument
+    * `ldfld` - instance field
+  * Instructions that pop from the evaluation stack `st`:
+    * `stloc` – local variable
+    * `starg` – function argument
+    * `stfld` - instance field
+  * `call` operator.
+
+* Compile with optimizations: `dotnet build -c release`
+
+* SLIDES: [isel-AVE-2021-week5-IL](slides/isel-AVE-2021-week5-IL.pdf)
 
 ***
