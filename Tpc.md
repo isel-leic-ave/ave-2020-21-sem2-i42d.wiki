@@ -3,6 +3,8 @@
 - [TPC 03](#tpc-03)
 - [TPC 04](#tpc-04)
 - [TPC 05](#tpc-05)
+- [TPC 06 - task 0 of 2nd Workout _FireMapper_](#tpc-06---task-0-of-2nd-workout-firemapper)
+- [TPC 07 - Translate IL to C](#tpc-07---translate-il-to-c)
 
 ***
 
@@ -67,3 +69,14 @@ Modify the `Logger.Log` from lesson 6 to present the `label` annotated in `ToLog
 ## TPC 05
 
 Implement a simple naïf `Program.cs` that read all documents from a Collection in a Firestore database following the steps described in [isel-AVE-2021-FireStore-get-started.md](https://github.com/isel-leic-ave/FireMapper/blob/master/isel-AVE-2021-FireStore-get-started.md).
+
+## TPC 06 - task 0 of 2nd Workout _FireMapper_
+
+Refactor project to include a new interface that specifies the way of dealing
+with properties, regardless their kind. 
+This interface must have distinct implementations depending on whether it deals with 
+complex properties (other domain types) or primitive (and string) properties.
+
+## TPC 07 - Translate IL to C#
+
+Write in C# the equivalent program to the IL definition of methods `Foo` and `gcd` of files `App1.il` and `App2.il` of folder [aula11-il-exercises](https://github.com/isel-leic-ave/ave-2020-21-sem2-i42d/tree/main/aula11-il-exercises).
