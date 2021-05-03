@@ -12,6 +12,7 @@
 - [19-04-2021: Lesson 09 - Laboratory](#19-04-2021-lesson-09---laboratory)
 - [21-04-2021: Lesson 10 - Laboratory and exercises](#21-04-2021-lesson-10---laboratory-and-exercises)
 - [26-04-2021: Lesson 11 - Logger refactor. Intermediate Language](#26-04-2021-lesson-11---logger-refactor-intermediate-language)
+- [28-04-2021: Lesson 12 - Meta-programming and `System.Reflection.Emit`](#28-04-2021-lesson-12---meta-programming-and-systemreflectionemit)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -290,3 +291,12 @@ Laboratory class to review the [1st Workout - FireMapper](https://github.com/ise
 * SLIDES: [isel-AVE-2021-week5-IL](slides/isel-AVE-2021-week5-IL.pdf)
 
 ***
+
+## 28-04-2021: Lesson 12 - Meta-programming and `System.Reflection.Emit`
+
+* `System.Reflection.Emit`:
+   *  `AssemblyBuilder`, `ModuleBuilder`, `TypeBuilder`, `MethodBuidler` and `ILGenerator`
+* Following the example of defining a dynamic assembly with one module
+  [AssemblyBuilder](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.emit.assemblybuilder?view=net-5.0)
+***
+* SLIDES: [isel-AVE-2021-week6-meta-programming](slides/isel-AVE-2021-week6-meta-programming.pdf)
