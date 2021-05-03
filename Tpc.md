@@ -5,6 +5,7 @@
 - [TPC 05](#tpc-05)
 - [TPC 06 - task 0 of 2nd Workout _FireMapper_](#tpc-06---task-0-of-2nd-workout-firemapper)
 - [TPC 07 - Translate IL to C](#tpc-07---translate-il-to-c)
+- [TPC 08 - Generate a `int MyMethod(MyDynamicType other)` on `MyDynamicType`](#tpc-08---generate-a-int-mymethodmydynamictype-other-on-mydynamictype)
 
 ***
 
@@ -80,3 +81,17 @@ complex properties (other domain types) or primitive (and string) properties.
 ## TPC 07 - Translate IL to C#
 
 Write in C# the equivalent program to the IL definition of methods `Foo` and `gcd` of files `App1.il` and `App2.il` of folder [aula11-il-exercises](https://github.com/isel-leic-ave/ave-2020-21-sem2-i42d/tree/main/aula11-il-exercises).
+
+## TPC 08 - Generate a `int MyMethod(MyDynamicType other)` on `MyDynamicType`
+
+Generate a new method `int MyMethod(MyDynamicType other)` on `MyDynamicType` of lesson 16
+that multiplies the values of fields `m_number` between `this` and `other`.
+The following sample should produce the result 63 on output.
+
+```csharp
+object obj = Activator.CreateInstance(dynType, new object[]{7});
+object other = Activator.CreateInstance(dynType, new object[]{9});
+object res2 = dynType
+    .GetMethod("MyMethod", new Type[]{ dynType }) // Get the MethodInfo of MyMethod
+    .Invoke(obj, new object[]{other});            // Invoke that MethodInfo
+Console.WriteLine("new MyDynamicType(7).MyMethod(new MyDynamicType(9)) --> " + res2);
