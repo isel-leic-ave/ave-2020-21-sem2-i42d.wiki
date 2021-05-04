@@ -13,6 +13,7 @@
 - [21-04-2021: Lesson 10 - Laboratory and exercises](#21-04-2021-lesson-10---laboratory-and-exercises)
 - [26-04-2021: Lesson 11 - Logger refactor. Intermediate Language](#26-04-2021-lesson-11---logger-refactor-intermediate-language)
 - [28-04-2021: Lesson 12 - Meta-programming and `System.Reflection.Emit`](#28-04-2021-lesson-12---meta-programming-and-systemreflectionemit)
+- [03-05-2021: Lesson 12 - Meta-programming Logger](#03-05-2021-lesson-12---meta-programming-logger)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -295,8 +296,41 @@ Laboratory class to review the [1st Workout - FireMapper](https://github.com/ise
 ## 28-04-2021: Lesson 12 - Meta-programming and `System.Reflection.Emit`
 
 * `System.Reflection.Emit`:
-   *  `AssemblyBuilder`, `ModuleBuilder`, `TypeBuilder`, `MethodBuidler` and `ILGenerator`
+  * `AssemblyBuilder`, `ModuleBuilder`, `TypeBuilder`, `MethodBuidler` and `ILGenerator`
+  
 * Following the example of defining a dynamic assembly with one module
   [AssemblyBuilder](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.emit.assemblybuilder?view=net-5.0)
+
 ***
+
+* SLIDES: [isel-AVE-2021-week6-meta-programming](slides/isel-AVE-2021-week6-meta-programming.pdf)
+
+***
+
+## 03-05-2021: Lesson 12 - Meta-programming Logger
+
+* Goal: Avoid Reflection on `IGetter` implementation:
+  * Both `GetName()` and `GetValue()` should not use the Reflection API.
+* Define a new abstract class `GetterBase` with the implementation of `GetName()` from a literal:
+  * The `GetValue()` remains abstract, for now.
+* Follow a use case of a  derived class of `GetterBase`:
+  * e.g. hard-coded `StudentNameGetter` to access the field `name`
+  * e.g. hard-coded `StudentNrGetter` to access the field `nr`
+* **Notice** the difference between conversions: 
+  * `string` `--->` `object`: implicit
+  * `int` `--->` `object`: boxing corresponding to `box Int32`
+
+* `CreateIGetterFor(Type domain, String field)` that generates a dynamic
+  implementation of `BaseGetter` for a given field in domain type.
+* Development approach:
+  1. **Use Reflection to emit IL** and **Do NOT emit IL that use Reflection**
+  2. First make a dummy hard-coded implementation that exemplifies the
+     dynamically generated class. E.g. `StudentNameGetter`, `StudentNumberGetter`.
+     **Notice: these classes do not use Reflection**
+  3. Compile those classes from 2. and check the resulting IL.
+  4. Develop a dynamic builder that produces similar implementations to the IL from 3, i.e. `CreateIGetterFor`
+  5. Save the resulting `dll` and check its correctness through `PEVerify.exe`
+
+***
+
 * SLIDES: [isel-AVE-2021-week6-meta-programming](slides/isel-AVE-2021-week6-meta-programming.pdf)
