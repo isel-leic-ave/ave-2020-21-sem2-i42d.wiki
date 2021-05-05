@@ -6,6 +6,7 @@
 - [TPC 06 - task 0 of 2nd Workout _FireMapper_](#tpc-06---task-0-of-2nd-workout-firemapper)
 - [TPC 07 - Translate IL to C](#tpc-07---translate-il-to-c)
 - [TPC 08 - Generate a `int MyMethod(MyDynamicType other)` on `MyDynamicType`](#tpc-08---generate-a-int-mymethodmydynamictype-other-on-mydynamictype)
+- [TPC 09 - Generate dynamic `IGetter` implementation for methods](#tpc-09---generate-dynamic-igetter-implementation-for-methods)
 
 ***
 
@@ -95,3 +96,10 @@ object res2 = dynType
     .GetMethod("MyMethod", new Type[]{ dynType }) // Get the MethodInfo of MyMethod
     .Invoke(obj, new object[]{other});            // Invoke that MethodInfo
 Console.WriteLine("new MyDynamicType(7).MyMethod(new MyDynamicType(9)) --> " + res2);
+```
+
+## TPC 09 - Generate dynamic `IGetter` implementation for methods 
+
+Generate a dynamic implementation of `IGetter` to get the return value from a no arguments method annotated with `LogAttribute`.
+
+See and understand the [TPC09 commit changes](https://github.com/isel-leic-ave/ave-2020-21-sem2-i42d/commit/5fdd7dfbc88232220f1c2f4c252d86ab9ad19848) and implement the `public IGetter CreateIGetterFor(MethodInfo methodInfo)` on `DynamicIGetterBuilder`.
