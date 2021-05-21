@@ -15,6 +15,7 @@
 - [28-04-2021: Lesson 12 - Meta-programming and `System.Reflection.Emit`](#28-04-2021-lesson-12---meta-programming-and-systemreflectionemit)
 - [03-05-2021: Lesson 13 - Meta-programming Logger](#03-05-2021-lesson-13---meta-programming-logger)
 - [05-05-2021: Lesson 14 - Meta-programming Logger](#05-05-2021-lesson-14---meta-programming-logger)
+- [12-05-2021: Lesson 15 - Instances (Chap 5 Instances - Essential .Net)](#12-05-2021-lesson-15---instances-chap-5-instances---essential-net)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -249,13 +250,13 @@ Laboratory support class for [1st Workout - FireMapper](https://github.com/isel-
 
 ## 19-04-2021: Lesson 09 - Laboratory
 
-Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)eMapper/)
+Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 
 ***
 
 ## 21-04-2021: Lesson 10 - Laboratory and exercises
 
-* Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)eMapper/)
+* Laboratory class to review the [1st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * [Reflection and Type System Exercises](https://github.com/isel-leic-ave/ave-2020-21-sem2-i42d/wiki/Exercicios#exerc%C3%ADcio-1---reflection)
 
 ***
@@ -347,6 +348,20 @@ protected abstract IGetter CreateGetterMethod(MethodInfo method);
 ```
 
 * Refactor `CreateIGetterFor` to `CreateIGetterFor(Type domain, MemberInfo member)`;
+
+***
+
+## 12-05-2021: Lesson 15 - Instances (Chap 5 Instances - Essential .Net)
+
+* Categories of Types: **Value Types** and **Reference Types**;
+* Values versus Objects;
+* Object **layout**;
+* Object _header_: `sync#` and `htype` (_Type Handle_)
+* Runtime type information -- `COREINFO_CLASS_STRUCT`
+* Value types extend from `System.ValueType`;
+* User-defined value types cannot be further extended.
+***
+* SLIDES: [isel-AVE-2021-week7-instances](slides/isel-AVE-2021-week7-instances.pdf)
 
 ***
 
