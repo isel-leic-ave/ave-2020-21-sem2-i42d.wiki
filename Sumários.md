@@ -13,7 +13,8 @@
 - [21-04-2021: Lesson 10 - Laboratory and exercises](#21-04-2021-lesson-10---laboratory-and-exercises)
 - [26-04-2021: Lesson 11 - Logger refactor. Intermediate Language](#26-04-2021-lesson-11---logger-refactor-intermediate-language)
 - [28-04-2021: Lesson 12 - Meta-programming and `System.Reflection.Emit`](#28-04-2021-lesson-12---meta-programming-and-systemreflectionemit)
-- [03-05-2021: Lesson 12 - Meta-programming Logger](#03-05-2021-lesson-12---meta-programming-logger)
+- [03-05-2021: Lesson 13 - Meta-programming Logger](#03-05-2021-lesson-13---meta-programming-logger)
+- [05-05-2021: Lesson 14 - Meta-programming Logger](#05-05-2021-lesson-14---meta-programming-logger)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -307,7 +308,7 @@ Laboratory class to review the [1st Workout - FireMapper](https://github.com/ise
 
 ***
 
-## 03-05-2021: Lesson 12 - Meta-programming Logger
+## 03-05-2021: Lesson 13 - Meta-programming Logger
 
 * Goal: Avoid Reflection on `IGetter` implementation:
   * Both `GetName()` and `GetValue()` should not use the Reflection API.
@@ -334,3 +335,18 @@ Laboratory class to review the [1st Workout - FireMapper](https://github.com/ise
 ***
 
 * SLIDES: [isel-AVE-2021-week6-meta-programming](slides/isel-AVE-2021-week6-meta-programming.pdf)
+
+## 05-05-2021: Lesson 14 - Meta-programming Logger
+
+* `AbstractLog` with two implementations: `LogReflection` and `LogDynamic`;
+* `AbstractLog` has 2 abstract methods implemented on derived classes:
+
+```csharp
+protected abstract IGetter CreateGetterField(FieldInfo field);
+protected abstract IGetter CreateGetterMethod(MethodInfo method);
+```
+
+* Refactor `CreateIGetterFor` to `CreateIGetterFor(Type domain, MemberInfo member)`;
+
+***
+
