@@ -16,6 +16,7 @@
 - [03-05-2021: Lesson 13 - Meta-programming Logger](#03-05-2021-lesson-13---meta-programming-logger)
 - [05-05-2021: Lesson 14 - Meta-programming Logger](#05-05-2021-lesson-14---meta-programming-logger)
 - [12-05-2021: Lesson 15 - Instances (Chap 5 Instances - Essential .Net)](#12-05-2021-lesson-15---instances-chap-5-instances---essential-net)
+- [17-05-2021: Lesson 16 - Laboratory](#17-05-2021-lesson-16---laboratory)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -365,3 +366,8 @@ protected abstract IGetter CreateGetterMethod(MethodInfo method);
 
 ***
 
+## 17-05-2021: Lesson 16 - Laboratory
+
+Laboratory class to review the [2st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+
+*** 
