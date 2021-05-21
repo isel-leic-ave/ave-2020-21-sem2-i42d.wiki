@@ -17,6 +17,7 @@
 - [05-05-2021: Lesson 14 - Meta-programming Logger](#05-05-2021-lesson-14---meta-programming-logger)
 - [12-05-2021: Lesson 15 - Instances (Chap 5 Instances - Essential .Net)](#12-05-2021-lesson-15---instances-chap-5-instances---essential-net)
 - [17-05-2021: Lesson 16 - Laboratory](#17-05-2021-lesson-16---laboratory)
+- [19-05-2021: Lesson 17 - Instances and Methods (Chap 5 Instances and Chap 6 Methods- Essential .Net)</a>](#19-05-2021-lesson-17---instances-and-methods-chap-5-instances-and-chap-6-methods--essential-neta)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -371,3 +372,34 @@ protected abstract IGetter CreateGetterMethod(MethodInfo method);
 Laboratory class to review the [2st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 
 *** 
+## 19-05-2021: Lesson 17 - Instances and Methods (Chap 5 Instances and Chap 6 Methods- Essential .Net)</a>
+
+* **Reference Types** are instantiated in C# through `new` => IL `newobj`
+  1. Allocates storage on Heap
+  2. Initializes space with zeros + Header (htype pointing to RTTI)
+  3. Calls the constructor
+  * Returns the reference of newbie instance
+* **Value tyoes** are **NOT instantiated** but only **initialized**:
+   * Calling the parameterless constructor in C# results in `initobj` (initializes fields with `0`/`null`)
+* Details about IL `ldloca`
+* Example with `ldloca` and `initobj`
+* e.g. Given `Point` as  _struct_ then calling `new Point(8, 9)` is NOT `initobj` but `call Point::ctor(...)` instead.
+* Structs cannot contain explicit parameterless constructors!
+
+* Conversion Ref Type `<=>` Value Type -- **boxing** and **unboxing**.
+* **primitive** types can be either **Value Types** or **Reference Types**, e.g. `int`, `string`, etc.
+* !!! .Net: `int` `<=>` `System.Int32` -- there is NO conversion
+* !!! In Java: `int` `!=` `java.lang.Integer` -- there is **boxing** or **unboxing**.
+
+***
+
+* Remember _instance_ methods and _virtual_ methods (`virtual` in C#).
+* Overriding methods require `override` keyword in C#.
+* `callvirt` not only for _virtual_ methods, but also to call any _instance_ methods on references.
+* `callvirt` performs an additional verification to check target (i.e. `this`) is not `null`.
+* Value types does not require that verification because they are non-null.
+* Instance methods on Value Types are called with `call` because they are non-virtual and their target cannot be `null`.
+  
+***
+
+* SLIDES: [isel-AVE-2021-week7-instances](slides/isel-AVE-2021-week7-instances.pdf)
