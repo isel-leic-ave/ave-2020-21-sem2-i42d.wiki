@@ -21,6 +21,7 @@
 - [24-05-2021: Lesson 18 - Laboratory](#24-05-2021-lesson-18---laboratory)
 - [26-05-2021: Lesson 19 - Benchmark performance evaluation](#26-05-2021-lesson-19---benchmark-performance-evaluation)
 - [31-05-2021: Lesson 20 - Laboratory](#31-05-2021-lesson-20---laboratory)
+- [02-06-2021: Lesson 21 - Logger exercise](#02-06-2021-lesson-21---logger-exercise)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -439,3 +440,48 @@ Laboratory class to review the [2st Workout - FireMapper](https://github.com/ise
 Laboratory class to evaluate the [2st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 
 ***
+
+## 02-06-2021: Lesson 21 - Logger exercise
+
+* Given `interface IFormatter { object Format(object val);}` add support to `IFormatter` feature at `Log` (reflect), such as:
+
+```csharp
+class LogFormatterFirstName : IFormatter {
+  public object Format(object val) => ((string) val).Split(' ')[0];
+}
+public class Student {
+  [ToLog] public readonly int nr;
+  [ToLog(typeof(LogFormatterFirstName))] public readonly string name;
+  ...
+}
+...
+class LogFormatterTruncate : IFormatter {
+  private readonly int decimals;
+  public LogFormatterTruncate(int decimals) { this.decimals = decimals; }
+  public object Format(object val) => return Math.Round((double) val, decimals);
+}
+public class Point{
+  [ToLog] public readonly int x;
+  [ToLog] public readonly int y;
+  [ToLog(typeof(LogFormatterTruncate), "1")] public double GetModule() {
+      return System.Math.Sqrt(x*x + y*y);
+  }
+  ...
+}
+```
+* **Do not change AbstractLog**.
+* 
+* You may:
+  * override the `ShouldLog` method.
+  * Implement new classes.
+  * change the `ToLogAtribute`
+* Step 1: Implement the formatter feature admitting that `IFormatter` class has a parameter less constructor.
+  * e.g. `[ToLog(typeof(LogFormatterFirstName))` or `[ToLog(typeof(LogFormatterTruncate))]`
+* Step 2: Enable the use of `IFormatter` through a constructor  with parameters:
+  * e.g. `[ToLog(typeof(LogFormatterTruncate), "1")]`
+***
+* SLIDES: [isel-AVE-2021-week9-exercise](slides/isel-AVE-2021-week9-exercise.pdf)
+
+
+
+
