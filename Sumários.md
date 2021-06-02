@@ -19,6 +19,7 @@
 - [17-05-2021: Lesson 16 - Laboratory](#17-05-2021-lesson-16---laboratory)
 - [19-05-2021: Lesson 17 - Instances and Methods (Chap 5 Instances and Chap 6 Methods- Essential .Net)</a>](#19-05-2021-lesson-17---instances-and-methods-chap-5-instances-and-chap-6-methods--essential-neta)
 - [24-05-2021: Lesson 18 - Laboratory](#24-05-2021-lesson-18---laboratory)
+- [26-05-2021: Lesson 19 - Benchmark performance evaluation](#26-05-2021-lesson-19---benchmark-performance-evaluation)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -410,3 +411,24 @@ Laboratory class to review the [2st Workout - FireMapper](https://github.com/ise
 ## 24-05-2021: Lesson 18 - Laboratory
 
 Laboratory class to review the [2st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+
+***
+
+## 26-05-2021: Lesson 19 - Benchmark performance evaluation
+
+* Performance Evaluation and Benchmarking
+* Benchmarking checks Performance **!=** Unit tests checks correction
+* E.g. Compare `Log` (Reflection) with `LogDynamic`
+* Performance evaluation requirements:
+  * Focus on CPU bound operations
+  * Eliminate overheads, such as, initializing instances, setup, bootstrap, etc.
+  * Avoid IO operations, such as standard output, networking, etc...
+  * Reduce the VM side-effects `=>` execute many iterations
+* Results approaches: Average, Standard deviation or the best result.
+* Results units: Durations in milliseconds, seconds, whatever... or Throughput - number of operations in a time slot, e.g. ops/ms, ops/sec
+* NBench - implementing a performance measure tool.
+  
+***
+* SLIDES: [isel-AVE-2021-week8-performance-evaluation](slides/isel-AVE-2021-week8-performance-evaluation.pdf)
+
+***
