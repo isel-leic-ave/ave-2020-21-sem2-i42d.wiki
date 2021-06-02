@@ -20,6 +20,7 @@
 - [19-05-2021: Lesson 17 - Instances and Methods (Chap 5 Instances and Chap 6 Methods- Essential .Net)</a>](#19-05-2021-lesson-17---instances-and-methods-chap-5-instances-and-chap-6-methods--essential-neta)
 - [24-05-2021: Lesson 18 - Laboratory](#24-05-2021-lesson-18---laboratory)
 - [26-05-2021: Lesson 19 - Benchmark performance evaluation](#26-05-2021-lesson-19---benchmark-performance-evaluation)
+- [31-05-2021: Lesson 20 - Laboratory](#31-05-2021-lesson-20---laboratory)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -430,5 +431,11 @@ Laboratory class to review the [2st Workout - FireMapper](https://github.com/ise
   
 ***
 * SLIDES: [isel-AVE-2021-week8-performance-evaluation](slides/isel-AVE-2021-week8-performance-evaluation.pdf)
+
+***
+
+## 31-05-2021: Lesson 20 - Laboratory
+
+Laboratory class to evaluate the [2st Workout - FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 
 ***
