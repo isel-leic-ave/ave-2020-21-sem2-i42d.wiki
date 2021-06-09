@@ -22,6 +22,7 @@
 - [26-05-2021: Lesson 19 - Benchmark performance evaluation](#26-05-2021-lesson-19---benchmark-performance-evaluation)
 - [31-05-2021: Lesson 20 - Laboratory](#31-05-2021-lesson-20---laboratory)
 - [02-06-2021: Lesson 21 - Logger exercise](#02-06-2021-lesson-21---logger-exercise)
+- [07-06-2021: Lesson 22 - Sequences](#07-06-2021-lesson-22---sequences)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -482,6 +483,34 @@ public class Point{
 ***
 * SLIDES: [isel-AVE-2021-week9-exercise](slides/isel-AVE-2021-week9-exercise.pdf)
 
+***
 
+## 07-06-2021: Lesson 22 - Sequences
 
+* **Sequences** or Streams, e.g. `[]`, `IList`, `IEnumerable`, ..
+* Implementing utility functions for sequences: _convert_ and _filter_ 
+* Stream pipelines composition
+
+***
+
+* **Workout**: Given an `IEnumerable` get a new sequence with the first name of all students beginning with a "D" and number greater than 47000.
+* **Version 1**: `ConvertToStudents`, `ConvertToName`, `FilterNameStartsWith` e `FilterWithNumberGreaterThan`.
+* **Version 2**: Remove the dependency of the domain with a single `Convert` and `Filter`:
+  * `IEnumerable Convert(IEnumerable src, Function mapper)`
+  * `IEnumerable Filter(IEnumerable src, Predicate conv)`
+* Interfaces `Function` and `Predicate`: 
+  * `interface Predicate { bool Invoke(object item); }`
+  * `interface Function { object Invoke(object item); }`
+
+* **Version 3**: Use  **delegate** rather than _interface_ for `Function` and `Predicate`.
+  * A _delegate_ instance contains a _method handle_ (i.e. method reference)
+  * _Delegate_ is a _type safe_ wrapper for a _method handle_
+  * That method can be invoked through the delegate E.g. for `Function f` then we may `f.Invoke(n)`. 
+  * `f.Invoke(n)` `<=>` `f(n)`
+
+***
+
+* SLIDES: [isel-AVE-2021-week10-sequences](slides/isel-AVE-2021-week10-sequences.pdf)
+
+***
 
