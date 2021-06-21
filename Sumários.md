@@ -26,6 +26,7 @@
 - [09-06-2021: Lesson 23 - Delegates and Lambda Expressions](#09-06-2021-lesson-23---delegates-and-lambda-expressions)
 - [14-06-2021: Lesson 24 - Sequences  _Eager versus Lazy_](#14-06-2021-lesson-24---sequences--eager-versus-lazy)
 - [16-06-2021: Lesson 25 - Generic methods (Chapter 12 CLR via C#)](#16-06-2021-lesson-25---generic-methods-chapter-12-clr-via-c)
+- [21-06-2021: Lesson 26 - Exercise: reflection, interfaces and delegates](#21-06-2021-lesson-26---exercise-reflection-interfaces-and-delegates)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -569,3 +570,80 @@ public class Point{
 ***
 
 * SLIDES: [isel-AVE-2021-week11-generics](slides/isel-AVE-2021-week11-generics.pdf)
+
+
+***
+
+## 21-06-2021: Lesson 26 - Exercise: reflection, interfaces and delegates
+
+Pretende-se desenvolver uma biblioteca para definição e validação de regras
+sobre **propriedades** de objectos. Uma regra é representada pela interface
+`IValidation { bool Validate(object obj); }` (exemplos de implementações desta
+interface: `Above18`, `NotNull`).
+
+Uma instância de `Validator<T>` representa validadores para uma
+**entidade de domínio** de tipo `T` (e.g. `Student`, `Artist`, `Track`, etc),
+sobre a qual é possível acrescentar regras de validação para determinadas
+**propriedades** (identificada pelo seu nome),  tal como apresentado no exemplo
+seguinte:
+
+<table>
+<tr>
+<td>
+
+```csharp
+Student s = new Student(); s.Age = 20; s.Name = "Anacleto";
+Validator<Student> validator = new Validator<Student>()
+                .AddValidation("Age", new Above18())
+                .AddValidation("Name", new NotNull());
+validator.Validate(s);
+```
+
+</td>
+<td>
+
+```csharp
+class Student {
+  public int Age {get; set; }
+  public String Name{get; set; }
+}
+```
+
+</tr>
+</td>
+<table>
+
+Requisitos: 
+* Não use qualquer tipo de colecção como `List`, `Dictionary` ou outra.
+* Podem ser adicionados diferentes validações sobre a mesma propriedade.
+* Uma instância de `Validator<T>` deve ser imutável. Ou seja,
+`validator1` e `validator2` representam validadores diferentes no exemplo seguinte: 
+
+```csharp
+Validator<Student> validator1 = new Validator<Student>().AddValidation("Age", new Above18())
+Validator<Student> validator2 = validator1.AddValidation("Name", new NotNull());
+Student s = new Student(); s.Age = 20; s.Name = null;
+validator1.Validate(s); // => succesful 
+validator2.Validate(s); // => ValidationException
+```
+
+Exercício 1:
+
+1. [1] (_warmup_) Implemente a classe `Above18`, que retorna `true` se o valor recebido por
+parâmetro for superior a 18, ou `false` caso contrário.
+1. [2] Implemente a classe `Validator<T>` tendo em conta que o método `Validate`
+lança a exceção `ValidationException`, se falhar alguma das regras.
+
+Exercício 2:
+
+1. [2] **Sem alterar o código escrito anteriormente**, acrescente o necessário para
+que seja suportada a adição de regras na forma de delegates do tipo `Func<W, bool>`,
+conforme demonstra o exemplo seguinte. Se a propriedade indicada não for
+do tipo W, então é lançada a exceção `TypeMismatchException`.
+```csharp
+Validator<Student> validator = new Validator<Student>().AddValidation<String>("Name", UtilMethods.Max50Chars);
+/* ... */ 
+class UtilMethods { 
+    public static bool Max50Chars(String s) {     /* ... */ }
+}
+```
