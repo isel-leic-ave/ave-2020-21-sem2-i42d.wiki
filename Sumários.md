@@ -25,6 +25,7 @@
 - [07-06-2021: Lesson 22 - Sequences](#07-06-2021-lesson-22---sequences)
 - [09-06-2021: Lesson 23 - Delegates and Lambda Expressions](#09-06-2021-lesson-23---delegates-and-lambda-expressions)
 - [14-06-2021: Lesson 24 - Sequences  _Eager versus Lazy_](#14-06-2021-lesson-24---sequences--eager-versus-lazy)
+- [16-06-2021: Lesson 25 - Generic methods (Chapter 12 CLR via C#)](#16-06-2021-lesson-25---generic-methods-chapter-12-clr-via-c)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -552,3 +553,19 @@ public class Point{
 ***
 
 * SLIDES: [isel-AVE-2021-week10-sequences](slides/isel-AVE-2021-week10-sequences.pdf)
+
+***
+
+## 16-06-2021: Lesson 25 - Generic methods (Chapter 12 CLR via C#)
+
+* Generics:
+  * Generic classes - classes with _type parameters_
+  * Generic methods – methods with _type parameters_ ( `!=` _formal parameters_)
+* Using a generic class or methos requires a _type argument_ for every _type parameter_
+* Type inference of **type arguments**
+* Sequences with generic methods, e.g. `Convert<T, R>()` and `Filter<T>()`
+* `System` _Delegates_: `Func<T,R>` e `Predicate<T>`
+  
+***
+
+* SLIDES: [isel-AVE-2021-week11-generics](slides/isel-AVE-2021-week11-generics.pdf)
